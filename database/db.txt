@@ -1,0 +1,185 @@
+
+-- ==========================================
+-- CREATE DATABASE
+-- ==========================================
+CREATE DATABASE IF NOT EXISTS penggajiangurudini;
+USE penggajiangurudini;
+
+-- ==========================================
+-- TABLE: user
+-- ==========================================
+CREATE TABLE user (
+    iduser INT AUTO_INCREMENT PRIMARY KEY,
+    namauser VARCHAR(100),
+    username VARCHAR(50) UNIQUE,
+    password VARCHAR(255),
+    role ENUM('admin', 'petugas') NOT NULL,
+    nohp VARCHAR(20),
+    foto VARCHAR(255),
+    tanggalbuat DATE
+);
+
+-- Dummy 10 data (role diubah ke admin / petugas)
+INSERT INTO user (namauser, username, password, role, nohp, foto, tanggalbuat)
+VALUES
+('Admin1', 'admin1', 'pass1', 'admin', '0811111111', 'foto1.jpg', '2025-01-01'),
+('Admin2', 'admin2', 'pass2', 'admin', '0811111112', 'foto2.jpg', '2025-01-02'),
+('Admin3', 'admin3', 'pass3', 'admin', '0811111113', 'foto3.jpg', '2025-01-03'),
+('Petugas1', 'petugas1', 'pass4', 'petugas', '0812222221', 'foto4.jpg', '2025-01-04'),
+('Petugas2', 'petugas2', 'pass5', 'petugas', '0812222222', 'foto5.jpg', '2025-01-05'),
+('Petugas3', 'petugas3', 'pass6', 'petugas', '0812222223', 'foto6.jpg', '2025-01-06'),
+('Petugas4', 'petugas4', 'pass7', 'petugas', '0813333331', 'foto7.jpg', '2025-01-07'),
+('Petugas5', 'petugas5', 'pass8', 'petugas', '0813333332', 'foto8.jpg', '2025-01-08'),
+('Admin4', 'admin4', 'pass9', 'admin', '0811111114', 'foto9.jpg', '2025-01-09'),
+('Admin5', 'admin5', 'pass10', 'admin', '0811111115', 'foto10.jpg', '2025-01-10');
+
+-- ==========================================
+-- TABLE: asal
+-- ==========================================
+CREATE TABLE asal (
+    idasal INT AUTO_INCREMENT PRIMARY KEY,
+    namaasal VARCHAR(100)
+);
+
+INSERT INTO asal (namaasal)
+VALUES
+('Aceh Tamiang'),
+('Langsa'),
+('Lhokseumawe'),
+('Aceh Timur'),
+('Aceh Barat'),
+('Banda Aceh'),
+('Medan'),
+('Binjai'),
+('Rantau'),
+('Perlak');
+
+-- ==========================================
+-- TABLE: jabatan
+-- ==========================================
+CREATE TABLE jabatan (
+    idjabatan INT AUTO_INCREMENT PRIMARY KEY,
+    namajabatan VARCHAR(100)
+);
+
+INSERT INTO jabatan (namajabatan)
+VALUES
+('Guru Kelas'),
+('Guru Mapel'),
+('Kepala Sekolah'),
+('Bendahara'),
+('Operator'),
+('TU'),
+('Wakil Kepala Sekolah'),
+('Pengawas'),
+('Karyawan'),
+('Staff IT');
+
+-- ==========================================
+-- TABLE: pegawai
+-- ==========================================
+CREATE TABLE pegawai (
+    idpegawai INT AUTO_INCREMENT PRIMARY KEY,
+    idasal INT,
+    idjabatan INT,
+    namapegawai VARCHAR(100),
+    username VARCHAR(50),
+    password VARCHAR(255),
+    nip VARCHAR(50),
+    alamat VARCHAR(255),
+    nohp VARCHAR(20),
+    status VARCHAR(20),
+    foto VARCHAR(255),
+    tanggalbuat DATE,
+    FOREIGN KEY (idasal) REFERENCES asal(idasal),
+    FOREIGN KEY (idjabatan) REFERENCES jabatan(idjabatan)
+);
+
+INSERT INTO pegawai (idasal, idjabatan, namapegawai, username, password, nip, alamat, nohp, status, foto, tanggalbuat)
+VALUES
+(1, 1, 'Ahmad', 'ahmad', 'p1', '19800101', 'Jl Mawar', '0811111111', 'aktif', 'p1.jpg', '2025-01-01'),
+(2, 2, 'Budi', 'budi', 'p2', '19800202', 'Jl Melati', '0811111112', 'aktif', 'p2.jpg', '2025-01-02'),
+(3, 3, 'Citra', 'citra', 'p3', '19800303', 'Jl Kenanga', '0811111113', 'aktif', 'p3.jpg', '2025-01-03'),
+(4, 4, 'Dewi', 'dewi', 'p4', '19800404', 'Jl Aster', '0811111114', 'aktif', 'p4.jpg', '2025-01-04'),
+(5, 5, 'Eka', 'eka', 'p5', '19800505', 'Jl Teratai', '0811111115', 'aktif', 'p5.jpg', '2025-01-05'),
+(6, 6, 'Fajar', 'fajar', 'p6', '19800606', 'Jl Dahlia', '0811111116', 'aktif', 'p6.jpg', '2025-01-06'),
+(7, 7, 'Gita', 'gita', 'p7', '19800707', 'Jl Anggrek', '0811111117', 'aktif', 'p7.jpg', '2025-01-07'),
+(8, 8, 'Hana', 'hana', 'p8', '19800808', 'Jl Mawar II', '0811111118', 'aktif', 'p8.jpg', '2025-01-08'),
+(9, 9, 'Indra', 'indra', 'p9', '19800909', 'Jl Melati II', '0811111119', 'aktif', 'p9.jpg', '2025-01-09'),
+(10, 10, 'Joko', 'joko', 'p10', '19801010', 'Jl Kenanga II', '0811111120', 'aktif', 'p10.jpg', '2025-01-10');
+
+-- ==========================================
+-- TABLE: gaji
+-- ==========================================
+CREATE TABLE gaji (
+    idgaji INT AUTO_INCREMENT PRIMARY KEY,
+    namagaji VARCHAR(100),
+    nominalgaji INT
+);
+
+INSERT INTO gaji (namagaji, nominalgaji)
+VALUES
+('Gaji Pokok Guru', 3000000),
+('Gaji Pokok TU', 2500000),
+('Tunjangan Fungsional', 500000),
+('Tunjangan Transport', 300000),
+('Tunjangan Kehadiran', 200000),
+('Tunjangan Jabatan', 700000),
+('Tunjangan Profesi', 1500000),
+('Honor Kegiatan', 400000),
+('Insentif Staff', 350000),
+('Bonus Tahunan', 1000000);
+
+-- ==========================================
+-- TABLE: potongan
+-- ==========================================
+CREATE TABLE potongan (
+    idpotongan INT AUTO_INCREMENT PRIMARY KEY,
+    namapotongan VARCHAR(100),
+    nominalpotongan INT
+);
+
+INSERT INTO potongan (namapotongan, nominalpotongan)
+VALUES
+('Potongan Telat', 50000),
+('Potongan Alpha', 100000),
+('Potongan BPJS', 75000),
+('Potongan PPh21', 120000),
+('Potongan Pinjaman', 200000),
+('Potongan Koperasi', 150000),
+('Potongan Kas', 25000),
+('Potongan SPP Anak', 80000),
+('Potongan Seragam', 60000),
+('Potongan Lainnya', 50000);
+
+-- ==========================================
+-- TABLE: penggajian
+-- ==========================================
+CREATE TABLE penggajian (
+    idpenggajian INT AUTO_INCREMENT PRIMARY KEY,
+    iduser INT,
+    idpegawai INT,
+    foto VARCHAR(255),
+    FOREIGN KEY (iduser) REFERENCES user(iduser),
+    FOREIGN KEY (idpegawai) REFERENCES pegawai(idpegawai)
+);
+
+-- Tidak diisi sesuai permintaan
+
+-- ==========================================
+-- TABLE: detilpenggajian
+-- ==========================================
+CREATE TABLE detilpenggajian (
+    idpenggajian INT,
+    idgaji INT,
+    idpotongan INT,
+    jumlah INT,
+    status VARCHAR(20),
+    tanggalbayar DATE,
+    PRIMARY KEY (idpenggajian, idgaji, idpotongan),
+    FOREIGN KEY (idpenggajian) REFERENCES penggajian(idpenggajian),
+    FOREIGN KEY (idgaji) REFERENCES gaji(idgaji),
+    FOREIGN KEY (idpotongan) REFERENCES potongan(idpotongan)
+);
+
+-- Tidak diisi sesuai permintaan

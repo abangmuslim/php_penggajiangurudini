@@ -1,0 +1,142 @@
+penggajiangurudini/
+│
+├─ pages/
+│  │
+│  ├─ user/                     ← layout untuk role admin (back office)
+│  │  ├─ header.php             ← head, link CSS, judul halaman
+│  │  ├─ navbar.php             ← navigasi atas admin
+│  │  ├─ sidebar.php            ← sidebar menu admin (kelola dashboard asal, jabatan, user, pegawai, merk, posisi,kategori, alat, komentar, penggajian, pengembalian, laporan)
+│  │  ├─ sidebarpetugas.php     ← sidebarpetugas menu petugas (sama seperti admin, kecuali USER)
+│  │  └─ footer.php             ← script JS dan footer dashboard
+│  │
+│  ├─ pegawai/                 ← layout untuk role pegawai (back office)
+│  │  ├─ header.php
+│  │  ├─ navbar.php
+│  │  └─ footer.php
+│  │
+│  └─ landing/                  ← layout tampilan publik (front office / portal berita)
+│     ├─ header.php             ← head HTML umum, meta tag SEO, CSS portal
+│     ├─ navbar.php             ← menu utama (Home, Kategori, Tentang, Login)
+│     ├─ hero.php             
+│     ├─ footer.php             ← footer publik, hak cipta, JS
+│     └─ sidebar-right.php      ← opsional: widget, tag cloud, iklan, dsb.
+││
+├─ assets/
+│  ├─ dist/                     ← komponen utama AdminLTE (CSS, JS, icons, dsb)
+│  │  ├─ css/
+│  │  ├─ js/
+│  │  └─ img/
+│  │
+│  └─ pluggins/                  ← plugin tambahan AdminLTE (chart, datatables, wysiwyg, dsb)
+│     ├─ datatables/
+│     ├─ chartjs/
+│     └─ summernote/
+│
+├─ views/
+│  │
+│  ├─ otentikasiuser/           ← halaman otentikasi (login, register, logout) untuk user dari tabel user
+│  │  ├─ loginuser.php              ← form login user (admin/petugas)
+│  │  ├─ registeruser.php           ← form pendaftaran (opsional)
+│  │  ├─ logoutuser.php             ← proses logout (hapus session)
+│  │  └─ prosesloginuser.php        ← proses backend login (cek ke DB, set session)
+│  │
+│  ├─ otentikasipegawai/       ← halaman otentikasi (login, register, logout) untuk pegawai dari tabel pegawai
+│  │  ├─ loginpegawai.php              ← form login pegawai (pegawai)
+│  │  ├─ registerpegawai.php           ← form pendaftaran (opsional)
+│  │  ├─ prosesregisterpegawai.php     ← proses pendaftaran (opsional)
+│  │  ├─ logoutpegawai.php             ← proses logout (hapus session)
+│  │  └─ prosesloginpegawai.php        ← proses backend login (cek ke DB, set session)
+│  │
+│  ├─ user/                     ← alat dashboard untuk user login (extend dari pages/user atau pages/pegawai)
+│  │  │
+│  │  ├─ user/
+│  │  │  ├─ prosesuser.php      ← logic CRUD user
+│  │  │  ├─ daftaruser.php      ← list user untuk admin
+│  │  │  ├─ tambahuser.php      ← form tambah user
+│  │  │  └─ edituser.php        ← form edit user
+│  │  │
+│  │  ├─ jabatan/
+│  │  │  ├─ prosesjabatan.php    ← logic CRUD kategori
+│  │  │  ├─ daftarjabatan.php
+│  │  │  ├─ tambahjabatan.php
+│  │  │  └─ editjabatan.php
+│  │  │
+│  │  ├─ potongan/
+│  │  │  ├─ prosespotongan.php    ← logic CRUD potongan
+│  │  │  ├─ daftarpotongan.php
+│  │  │  ├─ tambahpotongan.php
+│  │  │  └─ editpotongan.php
+│  │  │
+│  │  ├─ gaji/
+│  │  │  ├─ prosesgaji.php    ← logic CRUD gaji
+│  │  │  ├─ daftargaji.php
+│  │  │  ├─ tambahgaji.php
+│  │  │  └─ editgaji.php
+│  │  │
+│  │  ├─ asal/
+│  │  │  ├─ prosesasal.php    ← logic CRUD asal
+│  │  │  ├─ daftarasal.php
+│  │  │  ├─ tambahasal.php
+│  │  │  └─ editasal.php
+│  │  │
+│  │  ├─ pegawai/
+│  │  │  ├─ prosespegawai.php    ← logic CRUD pegawai
+│  │  │  ├─ daftarpegawai.php
+│  │  │  ├─ tambahpegawai.php
+│  │  │  └─ editpegawai.php
+│  │  │
+│  │  ├─ penggajian/
+│  │  │  ├─ prosespenggajian.php    ← logic CRUD penggajian
+│  │  │  ├─ daftarpenggajian.php
+│  │  │  ├─ tambahpenggajian.php
+│  │  │  └─ editpenggajian.php
+│  │  │
+│  │  ├─ laporan/
+│  │  │  ├─ daftarlaporan.php
+│  │  │  └─ cetaklaporan.php
+│  │  │
+│  │  ├─ dashboardadmin.php     ← dashboard utama untuk admin
+│  │  └─ dashboardpetugas.php    ← dashboard utama untuk pegawai tidak boleh ada kolola user
+│  │
+│  ├─ pegawai/                 ← alat dashboard untuk user login (extend dari pages/user atau pages/pegawai)
+│  │  ├─ dashboardpegawai.php              
+│  │  ├─ tambahpegawai.php              
+│  │  └─ prosespegawai.php        
+│  │
+│  └─ landing/                  ← tampilan publik (extend dari pages/landing)
+│     ├─ home.php               ← halaman utama portal (daftar artikel)
+│     ├─ detilalat.php        ← halaman detail artikel
+│     ├─ kategori.php           ← daftar artikel per kategori
+│     ├─ tentang.php            ← halaman tentang CMS
+│     ├─ kontak.php             ← halaman kontak (opsional)
+│     ├─ 404.php                ← halaman notfound
+│     └─ hashbycrypt.php        ← halaman untuk melakukan hashbycrypt
+│
+│
+├─ includes/                    ← fungsi & keamanan (dibaca semua halaman)
+│  ├─ koneksi.php               ← koneksi database (utama)
+│  ├─ konfig.php                ← variabel global (base_url, site_name, dll)
+│  ├─ path.php                  
+│  ├─ ceksession.php            ← pengecekan login, redirect jika belum loginuser
+│  ├─ ceksessionpegawai.php    ← pengecekan login, redirect jika belum loginpegawai
+│  ├─ fungsiupload.php          ← helper upload gambar (validasi tipe & ukuran)
+│  ├─ fungsivalidasi.php        ← sanitasi input & validasi form
+│  └─ htaccess/                 ← file keamanan .htaccess untuk referensi
+│
+│
+├─ database/
+│  └─ cmsmahdi.sql              ← file dump struktur database (opsional)
+│
+├─ uploads/                     ← penyimpanan file publik (gambar user & alat)
+│  ├─ user/                     ← foto profil user
+│  ├─ pegawai/                  ← foto profil pegawai
+│  ├─ alat/                     ← gambar alat
+│  ├─ penggajian/               ← gambar penggajian
+│  ├─ komentar/                 ← gambar dari komentar (opsional)
+│  └─ .htaccess                 ← keamanan: blok eksekusi file PHP
+│
+├─ dashboard.php                ← pusat halaman backend (routing admin/pegawai)
+├─ index.php                    ← pusat halaman publik (routing landing)
+├─ .htaccess                    ← redirect URL, blok akses direktori penting
+├─ README.md                    ← dokumentasi umum proyek
+└─ struktur.txt                 ← dokumentasi struktur folder (file ini)
